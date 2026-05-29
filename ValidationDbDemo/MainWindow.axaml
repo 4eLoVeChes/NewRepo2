@@ -1,0 +1,75 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:vm="clr-namespace:ValidationDbDemo.ViewModels"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        x:CompileBindings="False"
+        mc:Ignorable="d" d:DesignWidth="850" d:DesignHeight="620"
+        Width="850" Height ="620"
+        x:Class="ValidationDbDemo.MainWindow"
+        Title="ValidationDbDemo">
+        <Window.DataContext>
+            <vm:ViewModel/>
+        </Window.DataContext>
+
+        <StackPanel Margin="15" Spacing="10">
+            <TextBlock Text="Валидация данных через Binding"
+            FontSize="22"
+            FontWeight="Bold"/>
+            <TextBox Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+            Watermark="Название товара"/>
+
+             <TextBox Text ="{Binding Category, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+            Watermark="Категории"/>
+			 
+             <TextBox Text ="{Binding PriceText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+            Watermark="Цена"/>
+			<StackPanel Margin="15" Spacing="10">
+				<TextBlock Text="3 палки Адидас"
+            FontSize="22"
+            FontWeight="Bold"/>
+			<TextBox Text="{Binding FullName, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"
+            Watermark="ФИО"/>
+
+			<TextBox Text ="{Binding Email, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"
+		   Watermark="Почта"/>
+
+			<TextBox Text ="{Binding Age, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"
+		   Watermark="Возраст"/>
+			</StackPanel>
+
+            <WrapPanel>
+                <Button Content="Загрузить товары"
+                Command="{Binding LoadProductsCommand}"
+                Margin="0,0,10,0"/>
+                 <Button Content="Обновить товары"
+                Command="{Binding UpdateProductsCommand}"
+                Margin="0,0,10,0"/>
+                 <Button Content="Удалить товары"
+                Command="{Binding DeleteProductsCommand}"
+                Margin="0,0,10,0"/>
+                 <Button Content="Добавить товар"
+                Command="{Binding AddProductCommand}"
+                Margin="0,0,10,0"/>
+                 <Button Content="очистить поля"
+                Command="{Binding ClearInputCommand}"/>            
+            </WrapPanel>
+			<WrapPanel>
+				<Button Content="Список Клиентов"
+                Command="{Binding LoadCustomerCommand}"
+                Margin="0,0,10,0"/>
+				<Button Content="Добавить Клиента"
+                Command="{Binding AddCustomerCommand}"
+                Margin="0,0,10,0"/>		
+			</WrapPanel>
+            <TextBlock Text ="{Binding Info}"
+                FontWeight="SemiBold"/>
+
+            <DataGrid ItemsSource="{Binding Products}"
+                      SelectedItem="{Binding SelectedProduct}"
+                      AutoGenerateColumns="True"
+                      IsReadOnly="True"
+                      Height="310"/>
+        </StackPanel>
+    
+</Window>
